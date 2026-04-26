@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Benz Trick</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════ SPLASH ═══════════════════════════ -->
+  <div id="splash" class="page">
+    <div class="logo-wrap">
+      <div class="logo-ring"></div>
+      <div class="logo-b9">B9</div>
+    </div>
+    <div class="app-name">Benz Trick</div>
+    <div class="app-version">v1.1 · Gaming Tools</div>
+    <div class="splash-bar"><div class="splash-bar-fill" id="splashFill"></div></div>
+    <div class="splash-status" id="splashStatus">Initializing...</div>
+  </div>
+
+  <!-- ═══════════════════════════ CHANNEL VERIFY ═══════════════════ -->
+  <div id="channel-page" class="page hidden">
+    <div class="verify-card">
+      <div class="verify-logo">
+        <div class="logo-b9 sm">B9</div>
+        <div>
+          <div class="verify-title">Verifikasi Akses</div>
+          <div class="verify-sub">Wajib join channel untuk lanjut</div>
+        </div>
+      </div>
+      <div class="channel-box">
+        <div class="channel-icon">📢</div>
+        <div class="channel-info">
+          <div class="channel-name">Benz Trick Official</div>
+          <div class="channel-handle">@benztrick_official</div>
+        </div>
+        <a href="https://t.me/benztrick_official" target="_blank" class="btn-join" id="joinBtn">Join</a>
+      </div>
+      <div class="verify-hint">Setelah join, klik tombol di bawah untuk verifikasi</div>
+      <button class="btn-primary" id="verifyBtn">✓ Sudah Join, Verifikasi</button>
+      <div class="verify-note">⚡ Akses gratis untuk member channel</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════ LOGIN ════════════════════════════ -->
+  <div id="login-page" class="page hidden">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <div class="logo-b9 sm">B9</div>
+        <div class="app-name sm">Benz Trick</div>
+      </div>
+      <div class="tab-row">
+        <button class="tab-btn active" data-tab="login">Login</button>
+        <button class="tab-btn" data-tab="register">Daftar</button>
+      </div>
+
+      <!-- Login Form -->
+      <div id="form-login" class="auth-form">
+        <div class="input-group">
+          <span class="input-icon">👤</span>
+          <input type="text" id="loginUser" placeholder="Username" />
+        </div>
+        <div class="input-group">
+          <span class="input-icon">🔒</span>
+          <input type="password" id="loginPass" placeholder="Password" />
+        </div>
+        <div id="loginError" class="form-error hidden"></div>
+        <button class="btn-primary" id="loginBtn">⚡ Login</button>
+      </div>
+
+      <!-- Register Form -->
+      <div id="form-register" class="auth-form hidden">
+        <div class="input-group">
+          <span class="input-icon">👤</span>
+          <input type="text" id="regUser" placeholder="Username" />
+        </div>
+        <div class="input-group">
+          <span class="input-icon">🔒</span>
+          <input type="password" id="regPass" placeholder="Password" />
+        </div>
+        <div class="input-group">
+          <span class="input-icon">🔑</span>
+          <input type="password" id="regPass2" placeholder="Konfirmasi Password" />
+        </div>
+        <div id="regError" class="form-error hidden"></div>
+        <button class="btn-primary" id="registerBtn">📝 Daftar Sekarang</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════ MAIN APP ═════════════════════════ -->
+  <div id="main-page" class="page hidden">
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <div class="topbar-logo">
+        <div class="logo-b9 xs">B9</div>
+        <span class="topbar-title">Benz Trick</span>
+      </div>
+      <div class="topbar-right">
+        <span class="user-badge" id="userBadge">👤 user</span>
+        <button class="btn-icon" id="logoutBtn" title="Logout">⏻</button>
+      </div>
+    </div>
+
+    <!-- HERO BANNER -->
+    <div class="hero-banner">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <div class="hero-tag">⚡ Gaming Optimizer</div>
+        <div class="hero-title">Benz Trick</div>
+        <div class="hero-sub">Tools lengkap untuk performa maksimal</div>
+      </div>
+      <div class="hero-glow"></div>
+    </div>
+
+    <!-- FEATURES GRID -->
+    <div class="section-title">🎮 Fitur Utama</div>
+    <div class="features-grid" id="featuresGrid">
+      <!-- Diisi oleh JS dari server -->
+    </div>
+
+    <!-- BOTTOM NAV -->
+    <div class="bottom-nav">
+      <button class="nav-btn active" data-nav="home">
+        <span class="nav-icon">🏠</span>
+        <span>Home</span>
+      </button>
+      <button class="nav-btn" data-nav="tools">
+        <span class="nav-icon">🔧</span>
+        <span>Tools</span>
+      </button>
+      <button class="nav-btn" data-nav="info">
+        <span class="nav-icon">ℹ️</span>
+        <span>Info</span>
+      </button>
+    </div>
+
+    <div style="height:80px"></div>
+  </div>
+
+  <!-- ═══════════════════════════ ADMIN PANEL ══════════════════════ -->
+  <div id="admin-page" class="page hidden">
+    <div class="admin-topbar">
+      <div class="topbar-logo">
+        <div class="logo-b9 xs">B9</div>
+        <span class="topbar-title">Admin Panel</span>
+      </div>
+      <button class="btn-icon" id="adminLogoutBtn">⏻</button>
+    </div>
+
+    <div class="admin-body">
+
+      <!-- STATS ROW -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-num" id="statUsers">0</div>
+          <div class="stat-label">Total User</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="statFeatures">0</div>
+          <div class="stat-label">Fitur Aktif</div>
+        </div>
+      </div>
+
+      <!-- ADD FEATURE -->
+      <div class="admin-card">
+        <div class="admin-card-title">➕ Tambah / Update Fitur</div>
+        <div class="input-group">
+          <span class="input-icon">🏷️</span>
+          <input type="text" id="featId" placeholder="ID Fitur (misal: fps_booster)" />
+        </div>
+        <div class="input-group">
+          <span class="input-icon">📛</span>
+          <input type="text" id="featName" placeholder="Nama Fitur" />
+        </div>
+        <div class="input-group">
+          <span class="input-icon">📝</span>
+          <input type="text" id="featDesc" placeholder="Deskripsi singkat" />
+        </div>
+        <div class="input-group">
+          <span class="input-icon">🎨</span>
+          <input type="text" id="featIcon" placeholder="Emoji Icon (misal: ⚡)" />
+        </div>
+        <div class="input-group">
+          <span class="input-icon">🏷️</span>
+          <select id="featStatus">
+            <option value="active">✅ Aktif</option>
+            <option value="beta">🔬 Beta</option>
+            <option value="soon">🔜 Coming Soon</option>
+            <option value="disabled">❌ Nonaktif</option>
+          </select>
+        </div>
+        <div id="featError" class="form-error hidden"></div>
+        <div id="featSuccess" class="form-success hidden"></div>
+        <button class="btn-primary" id="saveFeatBtn">💾 Simpan Fitur</button>
+      </div>
+
+      <!-- FEATURE LIST -->
+      <div class="admin-card">
+        <div class="admin-card-title">📋 Daftar Fitur</div>
+        <div id="adminFeatList" class="feat-list"></div>
+      </div>
+
+      <!-- USER LIST -->
+      <div class="admin-card">
+        <div class="admin-card-title">👥 Daftar User</div>
+        <div id="adminUserList" class="user-list"></div>
+      </div>
+
+    </div>
+    <div style="height:40px"></div>
+  </div>
+
+  <!-- ═══════════════════════════ TOAST ════════════════════════════ -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
